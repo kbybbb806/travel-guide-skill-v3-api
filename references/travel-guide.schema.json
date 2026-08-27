@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/kbybbb806/travel-guide-skill-v3-api/references/travel-guide.schema.json",
+  "title": "旅行攻略生成 V3 接口数据",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "planId", "status", "title", "subtitle", "destination", "trip", "summary", "weather", "places", "days", "hotels", "budget", "globalTips", "sources", "editing"],
+  "properties": {
+    "schemaVersion": {"const": "3.0.0"},
+    "planId": {"type": "string", "minLength": 1},
+    "status": {"enum": ["draft", "ready", "archived"]},
+    "title": {"type": "string", "minLength": 1},
+    "subtitle": {"type": "string"},
+    "destination": {"$ref": "#/$defs/destination"},
+    "trip": {"type": "object", "required": ["originCity", "startDate", "endDate", "dayCount", "travelerCount", "themes", "pace", "transportPreferences", "budgetLevel"]},
+    "summary": {"type": "object", "required": ["totalPoiCount", "highlights", "routeOverview"]},
+    "weather": {"type": "array", "items": {"type": "object", "required": ["date", "summary", "tempMinC", "tempMaxC", "precipitation", "wind", "sourceRef", "verifiedAt"]}},
+    "places": {"type": "array", "items": {"$ref": "#/$defs/place"}},
+    "days": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/day"}},
+    "hotels": {"type": "array", "items": {"type": "object", "required": ["placeRef", "checkInDate", "checkOutDate", "nights", "roomOptions", "reasons", "bookingNotes"]}},
+    "budget": {"type": "object", "required": ["currency", "items", "totalFen", "assumptions"]},
+    "globalTips": {"type": "array", "items": {"type": "string"}},
+    "sources": {"type": "array", "items": {"$ref": "#/$defs/source"}},
+    "editing": {"type": "object", "required": ["userEditable", "revision", "updatedAt", "routeDirtyDays"]}
+  },
+  "$defs": {
+    "coordinate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lat", "lng", "coordSystem"],
+      "properties": {
+        "lat": {"type": "number", "minimum": -90, "maximum": 90},
+        "lng": {"type": "number", "minimum": -180, "maximum": 180},
+        "coordSystem": {"const": "GCJ-02"}
+      }
+    },
+    "destination": {
+      "type": "object",
+      "required": ["country", "province", "city", "adcode", "center"],
+      "properties": {
+        "country": {"type": "string"},
+        "province": {"type": "string"},
+        "city": {"type": "string"},
+        "adcode": {"type": "string"},
+        "center": {"$ref": "#/$defs/coordinate"}
+      }
+    },
+    "place": {
+      "type": "object",
+      "required": ["placeId", "poiId", "name", "officialName", "kind", "category", "address", "district", "coordinate", "verifiedAt", "verification", "description", "recommendedDurationMinutes", "visitOrder", "highlights", "experiences", "photoSpots", "images", "openingHours", "tickets", "reservation", "recommendedDishes", "avgPriceFen", "mealTypes", "businessHours", "sourceRefs", "userNotes", "originShareLink", "isUserAdded"],
+      "properties": {
+        "placeId": {"type": "string", "minLength": 1},
+        "poiId": {"type": "string", "minLength": 1},
+        "name": {"type": "string"},
+        "officialName": {"type": "string", "minLength": 1},
+        "kind": {"enum": ["sight", "food", "culture", "shop", "night", "stay", "transport"]},
+        "category": {"type": "string"},
+        "address": {"type": "string", "minLength": 1},
+        "district": {"type": "string"},
+        "coordinate": {"$ref": "#/$defs/coordinate"},
+        "verifiedAt": {"type": "string"},
+        "verification": {"type": "object", "required": ["search", "detail", "reverseGeocode"]},
+        "description": {"type": "string"},
+        "recommendedDurationMinutes": {"type": "integer", "minimum": 0},
+        "visitOrder": {"type": "array"},
+        "highlights": {"type": "array"},
+        "experiences": {"type": "array"},
+        "photoSpots": {"type": "array"},
+        "images": {"type": "array"},
+        "openingHours": {"type": "string"},
+        "tickets": {"type": "string"},
+        "reservation": {"type": "string"},
+        "recommendedDishes": {"type": "array"},
+        "avgPriceFen": {"type": "integer", "minimum": 0},
+        "mealTypes": {"type": "array"},
+        "businessHours": {"type": "string"},
+        "sourceRefs": {"type": "array"},
+        "userNotes": {"type": "string"},
+        "originShareLink": {"type": "string"},
+        "isUserAdded": {"type": "boolean"}
+      }
+    },
+    "day": {
+      "type": "object",
+      "required": ["dayNumber", "date", "title", "theme", "startStayRef", "endStayRef", "schedule", "routes", "mealPlan", "dailyTips"],
+      "properties": {
+        "dayNumber": {"type": "integer", "minimum": 1},
+        "date": {"type": "string"},
+        "title": {"type": "string"},
+        "theme": {"type": "string"},
+        "startStayRef": {"type": "string"},
+        "endStayRef": {"type": "string"},
+        "schedule": {"type": "array"},
+        "routes": {"type": "array"},
+        "mealPlan": {"type": "object", "required": ["breakfast", "lunch", "dinner"]},
+        "dailyTips": {"type": "array"}
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["sourceId", "type", "title", "url", "publisher", "retrievedAt", "validAt", "notes"],
+      "properties": {
+        "sourceId": {"type": "string", "minLength": 1},
+        "type": {"type": "string"},
+        "title": {"type": "string"},
+        "url": {"type": "string"},
+        "publisher": {"type": "string"},
+        "retrievedAt": {"type": "string"},
+        "validAt": {"type": "string"},
+        "notes": {"type": "string"}
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "旅行攻略生成 V3 接口版本"
+  short_description: "生成并保存结构化旅行计划 JSON"
+  default_prompt: "使用 $travel-guide-skill-v3-api 生成或修改旅行攻略 JSON，完成地点与路线核验，并按明确提供的接口配置保存到我的旅行计划。"

@@ -1,0 +1,152 @@
+{
+  "schemaVersion": "3.0.0",
+  "planId": "qingdao-2026-09-01-5d",
+  "status": "ready",
+  "title": "青岛五日旅行计划",
+  "subtitle": "海岸、人文与城市漫游",
+  "destination": {
+    "country": "中国",
+    "province": "山东省",
+    "city": "青岛市",
+    "adcode": "370200",
+    "center": {"lat": 36.0671, "lng": 120.3826, "coordSystem": "GCJ-02"}
+  },
+  "trip": {
+    "originCity": "北京",
+    "startDate": "2026-09-01",
+    "endDate": "2026-09-01",
+    "dayCount": 1,
+    "travelerCount": 2,
+    "themes": ["海滨"],
+    "pace": "舒适",
+    "transportPreferences": ["步行", "公共交通"],
+    "budgetLevel": "中等"
+  },
+  "summary": {
+    "totalPoiCount": 2,
+    "highlights": ["海滨漫步"],
+    "routeOverview": "酒店出发，顺路游览海滨景点后返回。"
+  },
+  "weather": [
+    {
+      "date": "2026-09-01",
+      "summary": "多云",
+      "tempMinC": 22,
+      "tempMaxC": 27,
+      "precipitation": "20%",
+      "wind": "东南风3级",
+      "sourceRef": "src-weather",
+      "verifiedAt": "2026-08-26T10:00:00+08:00"
+    }
+  ],
+  "places": [
+    {
+      "placeId": "hotel-1",
+      "poiId": "tmap-hotel-1",
+      "name": "示例酒店",
+      "officialName": "示例酒店",
+      "kind": "stay",
+      "category": "酒店",
+      "address": "山东省青岛市市南区示例路1号",
+      "district": "市南区",
+      "coordinate": {"lat": 36.0670, "lng": 120.3825, "coordSystem": "GCJ-02"},
+      "verifiedAt": "2026-08-26T10:00:00+08:00",
+      "verification": {"search": true, "detail": true, "reverseGeocode": true},
+      "description": "交通便利的住宿点。",
+      "recommendedDurationMinutes": 0,
+      "visitOrder": [],
+      "highlights": [],
+      "experiences": [],
+      "photoSpots": [],
+      "images": [],
+      "openingHours": "全天",
+      "tickets": "按预订价格",
+      "reservation": "建议提前预订",
+      "recommendedDishes": [],
+      "avgPriceFen": 40000,
+      "mealTypes": [],
+      "businessHours": "全天",
+      "sourceRefs": ["src-map"],
+      "userNotes": "",
+      "originShareLink": "",
+      "isUserAdded": false
+    },
+    {
+      "placeId": "sight-1",
+      "poiId": "tmap-sight-1",
+      "name": "示例海滨公园",
+      "officialName": "示例海滨公园",
+      "kind": "sight",
+      "category": "公园",
+      "address": "山东省青岛市市南区示例海岸路",
+      "district": "市南区",
+      "coordinate": {"lat": 36.0680, "lng": 120.3840, "coordSystem": "GCJ-02"},
+      "verifiedAt": "2026-08-26T10:00:00+08:00",
+      "verification": {"search": true, "detail": true, "reverseGeocode": true},
+      "description": "适合沿海散步和观景。",
+      "recommendedDurationMinutes": 90,
+      "visitOrder": [
+        {"sequence": 1, "name": "观景平台", "durationMinutes": 30, "whyVisit": "开阔海景", "tips": "注意防晒"}
+      ],
+      "highlights": ["海景"],
+      "experiences": ["沿海步行"],
+      "photoSpots": [
+        {"name": "东侧平台", "bestTime": "日出后", "effect": "人物与海岸线同框", "sampleImageUrl": "https://example.com/photo.jpg", "tips": "使用广角镜头"}
+      ],
+      "images": [
+        {"url": "https://example.com/sight.jpg", "caption": "景点预览", "sourceRef": "src-photo"}
+      ],
+      "openingHours": "06:00-22:00",
+      "tickets": "免费",
+      "reservation": "无需预约",
+      "recommendedDishes": [],
+      "avgPriceFen": 0,
+      "mealTypes": [],
+      "businessHours": "",
+      "sourceRefs": ["src-map", "src-photo"],
+      "userNotes": "",
+      "originShareLink": "",
+      "isUserAdded": false
+    }
+  ],
+  "days": [
+    {
+      "dayNumber": 1,
+      "date": "2026-09-01",
+      "title": "海滨漫游",
+      "theme": "海滨",
+      "startStayRef": "hotel-1",
+      "endStayRef": "hotel-1",
+      "schedule": [
+        {"itemId": "d1-i1", "sequence": 1, "type": "stay", "startTime": "08:00", "endTime": "08:30", "placeRef": "hotel-1", "title": "酒店出发", "description": "整理行装", "experience": "", "recommendedDurationMinutes": 30, "mustSee": false, "optional": false, "costFen": 0, "reservation": "", "notes": "", "sourceRefs": ["src-map"]},
+        {"itemId": "d1-i2", "sequence": 2, "type": "place", "startTime": "09:00", "endTime": "10:30", "placeRef": "sight-1", "title": "游览示例海滨公园", "description": "按内部顺序游览", "experience": "沿海步行", "recommendedDurationMinutes": 90, "mustSee": true, "optional": false, "costFen": 0, "reservation": "无需预约", "notes": "注意防晒", "sourceRefs": ["src-map", "src-photo"]}
+      ],
+      "routes": [
+        {"legId": "d1-l1", "fromItemId": "d1-i1", "toItemId": "d1-i2", "mode": "walking", "distanceM": 220, "durationMin": 4, "priceFen": 0, "taxiFareYuan": null, "path": [{"lat": 36.0670, "lng": 120.3825}, {"lat": 36.0680, "lng": 120.3840}], "instructions": ["沿示例路向东步行"], "sourceRef": "src-route", "verifiedAt": "2026-08-26T10:00:00+08:00", "status": "verified"}
+      ],
+      "mealPlan": {
+        "breakfast": {"placeRef": null, "arrangement": "酒店早餐", "recommendedDishes": ["馄饨"], "alternatives": [], "notes": "清淡为主"},
+        "lunch": {"placeRef": null, "arrangement": "景区附近简餐", "recommendedDishes": ["鲅鱼水饺"], "alternatives": [], "notes": "避开高峰"},
+        "dinner": {"placeRef": null, "arrangement": "返回酒店后用餐", "recommendedDishes": ["海鲜家常菜"], "alternatives": [], "notes": "确认明码标价"}
+      },
+      "dailyTips": ["携带防晒用品"]
+    }
+  ],
+  "hotels": [
+    {"placeRef": "hotel-1", "checkInDate": "2026-09-01", "checkOutDate": "2026-09-02", "nights": 1, "roomOptions": ["双床房"], "reasons": ["交通便利"], "bookingNotes": "可取消优先"}
+  ],
+  "budget": {
+    "currency": "CNY",
+    "items": [{"category": "住宿", "name": "酒店一晚", "amountFen": 40000, "quantity": 1, "notes": "估算"}],
+    "totalFen": 40000,
+    "assumptions": ["不含往返大交通"]
+  },
+  "globalTips": ["潮汐和营业时间出发前复核"],
+  "sources": [
+    {"sourceId": "src-map", "type": "map", "title": "腾讯地图地点数据", "url": "https://lbs.qq.com/", "publisher": "腾讯位置服务", "retrievedAt": "2026-08-26T10:00:00+08:00", "validAt": "2026-08-26", "notes": "POI、地址和坐标核验"},
+    {"sourceId": "src-route", "type": "route", "title": "腾讯地图路线数据", "url": "https://lbs.qq.com/", "publisher": "腾讯位置服务", "retrievedAt": "2026-08-26T10:00:00+08:00", "validAt": "2026-08-26", "notes": "步行路线"},
+    {"sourceId": "src-weather", "type": "weather", "title": "天气数据", "url": "https://lbs.qq.com/", "publisher": "腾讯位置服务", "retrievedAt": "2026-08-26T10:00:00+08:00", "validAt": "2026-09-01", "notes": "出发前复核"},
+    {"sourceId": "src-photo", "type": "photo", "title": "景点照片来源", "url": "https://example.com/", "publisher": "示例来源", "retrievedAt": "2026-08-26T10:00:00+08:00", "validAt": "2026-08-26", "notes": "仅作结构示例"}
+  ],
+  "editing": {"userEditable": true, "revision": 1, "updatedAt": "2026-08-26T10:00:00+08:00", "routeDirtyDays": []}
+}
